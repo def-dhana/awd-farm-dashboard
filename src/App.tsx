@@ -889,7 +889,7 @@ export default function App() {
     boxSizing: "border-box" as const,
     width: "100%",
     minWidth: 0,
-    padding: "0.6rem 0.75rem",
+    padding: "0.65rem 0.75rem",
     borderRadius: "8px",
     border: "1px solid #c9c2b2",
     background: "#ffffff",
@@ -1048,7 +1048,7 @@ export default function App() {
   const sidebarBtnStyle = (slide: ActiveSlide) => ({
     width: "100%",
     textAlign: "left" as const,
-    padding: "0.7rem 0.9rem",
+    padding: "0.75rem 0.95rem",
     borderRadius: "9px",
     border:
       activeSlide === slide
@@ -1073,20 +1073,25 @@ export default function App() {
         background: THEME.mainBg,
         color: THEME.ink,
         fontFamily: FONT_METRICS,
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       <div
         style={{
           boxSizing: "border-box",
-          maxWidth: "1260px",
+          width: "100%",
+          maxWidth: "1320px",
+          minHeight: "100vh",
           margin: "0 auto",
           padding: "1.25rem",
           display: "flex",
           flexWrap: "wrap",
           gap: "1.25rem",
-          alignItems: "flex-start",
+          alignItems: "stretch",
         }}
       >
+        {/* Sidebar Navigasi Full Height Sampai Bawah */}
         <aside
           aria-label="Sidebar Navigasi"
           style={{
@@ -1094,106 +1099,110 @@ export default function App() {
             flex: "1 1 245px",
             maxWidth: "280px",
             borderRadius: "16px",
-            padding: "1.25rem",
+            padding: "1.35rem 1.25rem",
             background: THEME.sidebarBg,
             border: `1px solid ${THEME.sidebarBorder}`,
             color: "#f8fafc",
             boxShadow: "0 12px 28px rgba(13, 23, 20, 0.22)",
             display: "flex",
             flexDirection: "column",
-            gap: "0.5rem",
+            justifyContent: "space-between",
+            gap: "1rem",
           }}
         >
           <div
-            style={{
-              paddingBottom: "0.95rem",
-              marginBottom: "0.35rem",
-              borderBottom: `1px solid ${THEME.sidebarBorder}`,
-              display: "flex",
-              alignItems: "center",
-              gap: "0.75rem",
-            }}
+            style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}
           >
-            <LambangAwd size={64} />
-            <div>
-              <h1
-                style={{
-                  margin: 0,
-                  fontSize: "1.12rem",
-                  color: THEME.goldSoft,
-                  fontFamily: FONT_BANNER,
-                  lineHeight: 1.2,
-                }}
-              >
-                Kandang AWD Farm
-              </h1>
-              <span
-                style={{
-                  fontSize: "0.72rem",
-                  color: "#cbd5e1",
-                  letterSpacing: "0.04em",
-                }}
-              >
-                Artha Widyadhana Farm
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              setErrorMsg(null);
-              setInfoMsg(null);
-              setActiveSlide("dashboard");
-            }}
-            style={sidebarBtnStyle("dashboard")}
-          >
-            <span>Dashboard</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setErrorMsg(null);
-              setInfoMsg(null);
-              setActiveSlide("input");
-            }}
-            style={sidebarBtnStyle("input")}
-          >
-            <span>Input Data Sapi</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setErrorMsg(null);
-              setInfoMsg(null);
-              setActiveSlide("data");
-            }}
-            style={sidebarBtnStyle("data")}
-          >
-            <span>Data Semua Sapi</span>
-            <span
+            <div
               style={{
-                padding: "0.1rem 0.5rem",
-                borderRadius: "999px",
-                fontSize: "0.75rem",
-                background:
-                  activeSlide === "data"
-                    ? THEME.gold
-                    : "rgba(255, 255, 255, 0.12)",
-                color: activeSlide === "data" ? "#111827" : "#f8fafc",
-                fontWeight: 700,
+                paddingBottom: "1rem",
+                marginBottom: "0.45rem",
+                borderBottom: `1px solid ${THEME.sidebarBorder}`,
+                display: "flex",
+                alignItems: "center",
+                gap: "0.75rem",
               }}
             >
-              {dataTernak.length}
-            </span>
-          </button>
+              <LambangAwd size={64} />
+              <div>
+                <h1
+                  style={{
+                    margin: 0,
+                    fontSize: "1.12rem",
+                    color: THEME.goldSoft,
+                    fontFamily: FONT_BANNER,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  Kandang AWD Farm
+                </h1>
+                <span
+                  style={{
+                    fontSize: "0.72rem",
+                    color: "#cbd5e1",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  Artha Widyadhana Farm
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMsg(null);
+                setInfoMsg(null);
+                setActiveSlide("dashboard");
+              }}
+              style={sidebarBtnStyle("dashboard")}
+            >
+              <span>Dashboard</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMsg(null);
+                setInfoMsg(null);
+                setActiveSlide("input");
+              }}
+              style={sidebarBtnStyle("input")}
+            >
+              <span>Input Data Sapi</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMsg(null);
+                setInfoMsg(null);
+                setActiveSlide("data");
+              }}
+              style={sidebarBtnStyle("data")}
+            >
+              <span>Data Semua Sapi</span>
+              <span
+                style={{
+                  padding: "0.1rem 0.5rem",
+                  borderRadius: "999px",
+                  fontSize: "0.75rem",
+                  background:
+                    activeSlide === "data"
+                      ? THEME.gold
+                      : "rgba(255, 255, 255, 0.12)",
+                  color: activeSlide === "data" ? "#111827" : "#f8fafc",
+                  fontWeight: 700,
+                }}
+              >
+                {dataTernak.length}
+              </span>
+            </button>
+          </div>
 
           <div
             style={{
-              marginTop: "0.65rem",
-              paddingTop: "0.8rem",
+              paddingTop: "0.9rem",
               borderTop: `1px solid ${THEME.sidebarBorder}`,
             }}
           >
@@ -1202,7 +1211,7 @@ export default function App() {
               onClick={handleLogout}
               style={{
                 width: "100%",
-                padding: "0.65rem 0.9rem",
+                padding: "0.7rem 0.9rem",
                 borderRadius: "9px",
                 border: "1px solid rgba(248, 113, 113, 0.35)",
                 background: "rgba(185, 28, 28, 0.22)",
@@ -1217,7 +1226,15 @@ export default function App() {
           </div>
         </aside>
 
-        <main style={{ flex: "999 1 560px", minWidth: 0 }}>
+        {/* Area Konten Utama Full Height */}
+        <main
+          style={{
+            flex: "999 1 560px",
+            minWidth: 0,
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
           {errorMsg && (
             <div
               role="alert"
@@ -1246,8 +1263,9 @@ export default function App() {
             </div>
           )}
 
+          {/* SLIDE 2: DASHBOARD */}
           {activeSlide === "dashboard" && (
-            <section style={{ display: "grid", gap: "1.25rem" }}>
+            <section style={{ display: "grid", gap: "1.25rem", flex: 1 }}>
               <div
                 style={{
                   ...cardStyle,
@@ -1394,7 +1412,7 @@ export default function App() {
                   display: "grid",
                   gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
                   gap: "1.25rem",
-                  alignItems: "start",
+                  alignItems: "stretch",
                 }}
               >
                 <div
@@ -1403,6 +1421,9 @@ export default function App() {
                     fontFamily: FONT_CHART,
                     background: THEME.panelSage,
                     borderTop: `3px solid ${THEME.forest}`,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
                   }}
                 >
                   <GrafikBobotTernak items={dataTernak} />
@@ -1429,61 +1450,68 @@ export default function App() {
                     fontFamily: FONT_COMPOSITION,
                     background: THEME.panelCream,
                     borderTop: `3px solid ${THEME.gold}`,
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "space-between",
                   }}
                 >
-                  <h3
-                    style={{
-                      marginTop: 0,
-                      fontSize: "1.12rem",
-                      color: THEME.ink,
-                      fontFamily: FONT_COMPOSITION,
-                    }}
-                  >
-                    Komposisi Ras & Akses Cepat
-                  </h3>
-                  <p
-                    style={{
-                      color: THEME.muted,
-                      fontSize: "0.92rem",
-                      lineHeight: 1.55,
-                      marginTop: "0.25rem",
-                      fontFamily: FONT_COMPOSITION,
-                    }}
-                  >
-                    Pantau komposisi jenis sapi yang dipelihara serta langsung
-                    buka menu pencatatan atau daftar populasi lengkap.
-                  </p>
+                  <div>
+                    <h3
+                      style={{
+                        marginTop: 0,
+                        fontSize: "1.12rem",
+                        color: THEME.ink,
+                        fontFamily: FONT_COMPOSITION,
+                      }}
+                    >
+                      Komposisi Ras & Akses Cepat
+                    </h3>
+                    <p
+                      style={{
+                        color: THEME.muted,
+                        fontSize: "0.92rem",
+                        lineHeight: 1.55,
+                        marginTop: "0.25rem",
+                        fontFamily: FONT_COMPOSITION,
+                      }}
+                    >
+                      Pantau komposisi jenis sapi yang dipelihara serta langsung
+                      buka menu pencatatan atau daftar populasi lengkap.
+                    </p>
 
-                  <div
-                    style={{
-                      display: "flex",
-                      flexWrap: "wrap",
-                      gap: "0.45rem",
-                      marginBottom: "1.15rem",
-                    }}
-                  >
-                    {statistik.rasList.length === 0 ? (
-                      <span style={{ fontSize: "0.85rem", color: THEME.muted }}>
-                        Belum ada data ras sapi.
-                      </span>
-                    ) : (
-                      statistik.rasList.map(([ras, jumlah]) => (
+                    <div
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: "0.45rem",
+                        marginBottom: "1.15rem",
+                      }}
+                    >
+                      {statistik.rasList.length === 0 ? (
                         <span
-                          key={ras}
-                          style={{
-                            padding: "0.3rem 0.72rem",
-                            borderRadius: "999px",
-                            background: "#ffffff",
-                            border: `1px solid ${THEME.cardBorder}`,
-                            color: THEME.ink,
-                            fontSize: "0.82rem",
-                            fontWeight: 600,
-                          }}
+                          style={{ fontSize: "0.85rem", color: THEME.muted }}
                         >
-                          {ras}: {jumlah} ekor
+                          Belum ada data ras sapi.
                         </span>
-                      ))
-                    )}
+                      ) : (
+                        statistik.rasList.map(([ras, jumlah]) => (
+                          <span
+                            key={ras}
+                            style={{
+                              padding: "0.3rem 0.72rem",
+                              borderRadius: "999px",
+                              background: "#ffffff",
+                              border: `1px solid ${THEME.cardBorder}`,
+                              color: THEME.ink,
+                              fontSize: "0.82rem",
+                              fontWeight: 600,
+                            }}
+                          >
+                            {ras}: {jumlah} ekor
+                          </span>
+                        ))
+                      )}
+                    </div>
                   </div>
 
                   <div
@@ -1531,13 +1559,15 @@ export default function App() {
             </section>
           )}
 
-          {/* SLIDE 3: INPUT DATA SAPI AWAL & PENIMBANGAN (SENADA LAMBANG NO. 3 & BEDA FONT) */}
+          {/* SLIDE 3: INPUT DATA SAPI AWAL & PENIMBANGAN (MEMANJANG FULL SAMPAI BAWAH) */}
           {activeSlide === "input" && (
             <section
               style={{
+                flex: 1,
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))",
                 gap: "1.25rem",
+                alignItems: "stretch",
               }}
             >
               <form
@@ -1548,150 +1578,159 @@ export default function App() {
                   background: THEME.panelCream,
                   borderTop: `4px solid ${THEME.gold}`,
                   borderLeft: `3px solid ${THEME.gold}`,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "1.25rem",
                 }}
               >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    marginBottom: "0.35rem",
-                  }}
-                >
-                  <h2
-                    style={{
-                      margin: 0,
-                      fontSize: "1.18rem",
-                      color: THEME.ink,
-                      fontFamily: FONT_INPUT_LEFT,
-                    }}
-                  >
-                    Input Data Sapi Awal
-                  </h2>
-                  <span
-                    style={{
-                      fontSize: "0.72rem",
-                      fontFamily: FONT_METRICS,
-                      fontWeight: 700,
-                      color: THEME.goldDark,
-                      background: "#fff8e1",
-                      border: "1px solid #e6c767",
-                      padding: "0.18rem 0.55rem",
-                      borderRadius: "999px",
-                    }}
-                  >
-                    BAKalan MASUK
-                  </span>
-                </div>
-                <p
-                  style={{
-                    marginTop: 0,
-                    marginBottom: "1rem",
-                    fontSize: "0.88rem",
-                    color: THEME.muted,
-                    fontFamily: FONT_INPUT_LEFT,
-                  }}
-                >
-                  Pencatatan sapi baru saat masuk kandang AWD Farm
-                </p>
-                <div style={{ display: "grid", gap: "0.85rem" }}>
-                  <label
-                    style={{
-                      display: "grid",
-                      gap: "0.25rem",
-                      fontSize: "0.9rem",
-                      color: "#1e293b",
-                    }}
-                  >
-                    Nomor Tag
-                    <input
-                      type="text"
-                      placeholder="Contoh: AWD-001"
-                      value={nomorTag}
-                      onChange={(e) => setNomorTag(e.target.value)}
-                      style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
-                    />
-                  </label>
-                  <label
-                    style={{
-                      display: "grid",
-                      gap: "0.25rem",
-                      fontSize: "0.9rem",
-                      color: "#1e293b",
-                    }}
-                  >
-                    Jenis / Ras Sapi
-                    <input
-                      type="text"
-                      value={rasSapi}
-                      onChange={(e) => setRasSapi(e.target.value)}
-                      style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
-                    />
-                  </label>
+                <div>
                   <div
                     style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        "repeat(auto-fit, minmax(135px, 1fr))",
-                      gap: "0.75rem",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "0.5rem",
+                      marginBottom: "0.35rem",
                     }}
                   >
-                    <label
+                    <h2
                       style={{
-                        display: "grid",
-                        gap: "0.25rem",
-                        fontSize: "0.9rem",
-                        color: "#1e293b",
-                        minWidth: 0,
+                        margin: 0,
+                        fontSize: "1.18rem",
+                        color: THEME.ink,
+                        fontFamily: FONT_INPUT_LEFT,
                       }}
                     >
-                      Bobot Awal (kg)
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0.1"
-                        placeholder="320"
-                        value={bobotAwal}
-                        onChange={(e) => setBobotAwal(e.target.value)}
-                        style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
-                      />
-                    </label>
-                    <label
+                      Input Data Sapi Awal
+                    </h2>
+                    <span
                       style={{
-                        display: "grid",
-                        gap: "0.25rem",
-                        fontSize: "0.9rem",
-                        color: "#1e293b",
-                        minWidth: 0,
+                        fontSize: "0.72rem",
+                        fontFamily: FONT_METRICS,
+                        fontWeight: 700,
+                        color: THEME.goldDark,
+                        background: "#fff8e1",
+                        border: "1px solid #e6c767",
+                        padding: "0.18rem 0.55rem",
+                        borderRadius: "999px",
                       }}
                     >
-                      Tanggal Masuk
-                      <input
-                        type="date"
-                        value={tanggalMasuk}
-                        onChange={(e) => setTanggalMasuk(e.target.value)}
-                        style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
-                      />
-                    </label>
+                      BAKALAN MASUK
+                    </span>
                   </div>
-                  <button
-                    type="submit"
-                    disabled={submitting}
+                  <p
                     style={{
-                      padding: "0.68rem 1rem",
-                      borderRadius: "8px",
-                      border: `1px solid ${THEME.gold}`,
-                      background: THEME.sidebarBg,
-                      color: THEME.goldSoft,
-                      fontWeight: 600,
+                      marginTop: 0,
+                      marginBottom: "1.25rem",
+                      fontSize: "0.88rem",
+                      color: THEME.muted,
                       fontFamily: FONT_INPUT_LEFT,
-                      cursor: submitting ? "not-allowed" : "pointer",
                     }}
                   >
-                    {submitting ? "Menyimpan..." : "Simpan Data Sapi Awal"}
-                  </button>
+                    Pencatatan sapi baru saat masuk kandang AWD Farm
+                  </p>
+                  <div style={{ display: "grid", gap: "1rem" }}>
+                    <label
+                      style={{
+                        display: "grid",
+                        gap: "0.35rem",
+                        fontSize: "0.92rem",
+                        color: "#1e293b",
+                      }}
+                    >
+                      Nomor Tag
+                      <input
+                        type="text"
+                        placeholder="Contoh: AWD-001"
+                        value={nomorTag}
+                        onChange={(e) => setNomorTag(e.target.value)}
+                        style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
+                      />
+                    </label>
+                    <label
+                      style={{
+                        display: "grid",
+                        gap: "0.35rem",
+                        fontSize: "0.92rem",
+                        color: "#1e293b",
+                      }}
+                    >
+                      Jenis / Ras Sapi
+                      <input
+                        type="text"
+                        value={rasSapi}
+                        onChange={(e) => setRasSapi(e.target.value)}
+                        style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
+                      />
+                    </label>
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          "repeat(auto-fit, minmax(135px, 1fr))",
+                        gap: "0.85rem",
+                      }}
+                    >
+                      <label
+                        style={{
+                          display: "grid",
+                          gap: "0.35rem",
+                          fontSize: "0.92rem",
+                          color: "#1e293b",
+                          minWidth: 0,
+                        }}
+                      >
+                        Bobot Awal (kg)
+                        <input
+                          type="number"
+                          step="0.1"
+                          min="0.1"
+                          placeholder="320"
+                          value={bobotAwal}
+                          onChange={(e) => setBobotAwal(e.target.value)}
+                          style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
+                        />
+                      </label>
+                      <label
+                        style={{
+                          display: "grid",
+                          gap: "0.35rem",
+                          fontSize: "0.92rem",
+                          color: "#1e293b",
+                          minWidth: 0,
+                        }}
+                      >
+                        Tanggal Masuk
+                        <input
+                          type="date"
+                          value={tanggalMasuk}
+                          onChange={(e) => setTanggalMasuk(e.target.value)}
+                          style={{ ...inputStyle, fontFamily: FONT_INPUT_LEFT }}
+                        />
+                      </label>
+                    </div>
+                  </div>
                 </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  style={{
+                    width: "100%",
+                    padding: "0.78rem 1rem",
+                    borderRadius: "8px",
+                    border: `1px solid ${THEME.gold}`,
+                    background: THEME.sidebarBg,
+                    color: THEME.goldSoft,
+                    fontWeight: 600,
+                    fontSize: "0.95rem",
+                    fontFamily: FONT_INPUT_LEFT,
+                    cursor: submitting ? "not-allowed" : "pointer",
+                  }}
+                >
+                  {submitting ? "Menyimpan..." : "Simpan Data Sapi Awal"}
+                </button>
               </form>
 
               <form
@@ -1702,153 +1741,170 @@ export default function App() {
                   background: THEME.panelSage,
                   borderTop: `4px solid ${THEME.forest}`,
                   borderLeft: `3px solid ${THEME.forest}`,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "1.25rem",
                 }}
               >
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    marginBottom: "0.35rem",
-                  }}
-                >
-                  <h2
-                    style={{
-                      margin: 0,
-                      fontSize: "1.08rem",
-                      color: THEME.ink,
-                      fontFamily: FONT_INPUT_RIGHT,
-                    }}
-                  >
-                    Input Bobot Akhir & ADG
-                  </h2>
-                  <span
-                    style={{
-                      fontSize: "0.72rem",
-                      fontFamily: FONT_METRICS,
-                      fontWeight: 700,
-                      color: THEME.forest,
-                      background: "#dcfce7",
-                      border: "1px solid #86efac",
-                      padding: "0.18rem 0.55rem",
-                      borderRadius: "999px",
-                    }}
-                  >
-                    AUTO ADG
-                  </span>
-                </div>
-                <p
-                  style={{
-                    marginTop: 0,
-                    marginBottom: "1rem",
-                    fontSize: "0.82rem",
-                    color: THEME.muted,
-                    fontFamily: FONT_INPUT_RIGHT,
-                  }}
-                >
-                  Pembaruan bobot terkini & perhitungan ADG otomatis
-                </p>
-                <div style={{ display: "grid", gap: "0.85rem" }}>
-                  <label
-                    style={{
-                      display: "grid",
-                      gap: "0.25rem",
-                      fontSize: "0.86rem",
-                      color: "#1e293b",
-                    }}
-                  >
-                    Pilih Ternak (Nomor Tag)
-                    <select
-                      value={timbangTernakId}
-                      onChange={(e) => setTimbangTernakId(e.target.value)}
-                      style={{ ...inputStyle, fontFamily: FONT_INPUT_RIGHT }}
-                    >
-                      {dataTernak.length === 0 && (
-                        <option value="">Belum ada data ternak</option>
-                      )}
-                      {dataTernak.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.nomor_tag} — {t.ras_sapi} (Bobot kini:{" "}
-                          {t.bobot_terkini ?? t.bobot_awal} kg)
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                <div>
                   <div
                     style={{
-                      display: "grid",
-                      gridTemplateColumns:
-                        "repeat(auto-fit, minmax(135px, 1fr))",
-                      gap: "0.75rem",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      gap: "0.5rem",
+                      marginBottom: "0.35rem",
                     }}
                   >
-                    <label
+                    <h2
                       style={{
-                        display: "grid",
-                        gap: "0.25rem",
-                        fontSize: "0.86rem",
-                        color: "#1e293b",
-                        minWidth: 0,
+                        margin: 0,
+                        fontSize: "1.08rem",
+                        color: THEME.ink,
+                        fontFamily: FONT_INPUT_RIGHT,
                       }}
                     >
-                      Bobot Terkini / Akhir (kg)
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0.1"
-                        placeholder="355"
-                        value={bobotTerkini}
-                        onChange={(e) => setBobotTerkini(e.target.value)}
-                        style={{ ...inputStyle, fontFamily: FONT_INPUT_RIGHT }}
-                      />
-                    </label>
-                    <label
+                      Input Bobot Akhir & ADG
+                    </h2>
+                    <span
                       style={{
-                        display: "grid",
-                        gap: "0.25rem",
-                        fontSize: "0.86rem",
-                        color: "#1e293b",
-                        minWidth: 0,
+                        fontSize: "0.72rem",
+                        fontFamily: FONT_METRICS,
+                        fontWeight: 700,
+                        color: THEME.forest,
+                        background: "#dcfce7",
+                        border: "1px solid #86efac",
+                        padding: "0.18rem 0.55rem",
+                        borderRadius: "999px",
                       }}
                     >
-                      Tanggal Timbang
-                      <input
-                        type="date"
-                        value={tanggalTimbang}
-                        onChange={(e) => setTanggalTimbang(e.target.value)}
-                        style={{ ...inputStyle, fontFamily: FONT_INPUT_RIGHT }}
-                      />
-                    </label>
+                      AUTO ADG
+                    </span>
                   </div>
-                  <button
-                    type="submit"
-                    disabled={submitting || dataTernak.length === 0}
+                  <p
                     style={{
-                      padding: "0.68rem 1rem",
-                      borderRadius: "8px",
-                      border: "none",
-                      background: `linear-gradient(135deg, ${THEME.forest} 0%, ${THEME.forestDark} 100%)`,
-                      color: THEME.goldSoft,
-                      fontWeight: 600,
+                      marginTop: 0,
+                      marginBottom: "1.25rem",
+                      fontSize: "0.82rem",
+                      color: THEME.muted,
                       fontFamily: FONT_INPUT_RIGHT,
-                      cursor:
-                        submitting || dataTernak.length === 0
-                          ? "not-allowed"
-                          : "pointer",
                     }}
                   >
-                    {submitting ? "Menghitung..." : "Simpan Bobot & Hitung ADG"}
-                  </button>
+                    Pembaruan bobot terkini & perhitungan ADG otomatis
+                  </p>
+                  <div style={{ display: "grid", gap: "1rem" }}>
+                    <label
+                      style={{
+                        display: "grid",
+                        gap: "0.35rem",
+                        fontSize: "0.88rem",
+                        color: "#1e293b",
+                      }}
+                    >
+                      Pilih Ternak (Nomor Tag)
+                      <select
+                        value={timbangTernakId}
+                        onChange={(e) => setTimbangTernakId(e.target.value)}
+                        style={{ ...inputStyle, fontFamily: FONT_INPUT_RIGHT }}
+                      >
+                        {dataTernak.length === 0 && (
+                          <option value="">Belum ada data ternak</option>
+                        )}
+                        {dataTernak.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.nomor_tag} — {t.ras_sapi} (Bobot kini:{" "}
+                            {t.bobot_terkini ?? t.bobot_awal} kg)
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns:
+                          "repeat(auto-fit, minmax(135px, 1fr))",
+                        gap: "0.85rem",
+                      }}
+                    >
+                      <label
+                        style={{
+                          display: "grid",
+                          gap: "0.35rem",
+                          fontSize: "0.88rem",
+                          color: "#1e293b",
+                          minWidth: 0,
+                        }}
+                      >
+                        Bobot Terkini / Akhir (kg)
+                        <input
+                          type="number"
+                          step="0.1"
+                          min="0.1"
+                          placeholder="355"
+                          value={bobotTerkini}
+                          onChange={(e) => setBobotTerkini(e.target.value)}
+                          style={{
+                            ...inputStyle,
+                            fontFamily: FONT_INPUT_RIGHT,
+                          }}
+                        />
+                      </label>
+                      <label
+                        style={{
+                          display: "grid",
+                          gap: "0.35rem",
+                          fontSize: "0.88rem",
+                          color: "#1e293b",
+                          minWidth: 0,
+                        }}
+                      >
+                        Tanggal Timbang
+                        <input
+                          type="date"
+                          value={tanggalTimbang}
+                          onChange={(e) => setTanggalTimbang(e.target.value)}
+                          style={{
+                            ...inputStyle,
+                            fontFamily: FONT_INPUT_RIGHT,
+                          }}
+                        />
+                      </label>
+                    </div>
+                  </div>
                 </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting || dataTernak.length === 0}
+                  style={{
+                    width: "100%",
+                    padding: "0.78rem 1rem",
+                    borderRadius: "8px",
+                    border: "none",
+                    background: `linear-gradient(135deg, ${THEME.forest} 0%, ${THEME.forestDark} 100%)`,
+                    color: THEME.goldSoft,
+                    fontWeight: 600,
+                    fontSize: "0.92rem",
+                    fontFamily: FONT_INPUT_RIGHT,
+                    cursor:
+                      submitting || dataTernak.length === 0
+                        ? "not-allowed"
+                        : "pointer",
+                  }}
+                >
+                  {submitting ? "Menghitung..." : "Simpan Bobot & Hitung ADG"}
+                </button>
               </form>
             </section>
           )}
 
+          {/* SLIDE 4: DATA SEMUA SAPI */}
           {activeSlide === "data" && (
             <section
               style={{
                 ...cardStyle,
+                flex: 1,
                 background: "linear-gradient(145deg, #fffdf8 0%, #f3f7f4 100%)",
                 borderTop: `4px solid ${THEME.gold}`,
               }}
