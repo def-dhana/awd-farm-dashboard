@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+# Kandang AWD Farm — Dashboard Penggemukan Sapi
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplikasi web dashboard untuk manajemen data penggemukan sapi di **Kandang AWD Farm**, mencakup pencatatan populasi ternak, input penimbangan berkala, perhitungan otomatis **Average Daily Gain (ADG)**, pemantauan status kesiapan panen ($\ge 450\text{ kg}$), serta ekspor data ke format CSV.
 
-Currently, two official plugins are available:
+## Live Demo
+- **Production URL:** https://awd-farm-dashboard.vercel.app
+- **Repository:** `def-dhana/awd-farm-dashboard`
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- **Frontend:** React, TypeScript, Vite
+- **Backend & Database:** Supabase (PostgreSQL)
+- **Hosting / Deployment:** Vercel
 
-## React Compiler
+## Fitur Utama
+- **Ringkasan Metrik Kandang:** Menampilkan populasi aktif, rata-rata bobot terkini, rata-rata ADG terakhir, dan jumlah ternak siap panen ($\ge 450\text{ kg}$).
+- **Manajemen Ternak (`ternak`):** Menambahkan data sapi baru (nomor tag, ras/jenis sapi, bobot awal, tanggal masuk) dan melihat daftar populasi ternak.
+- **Penimbangan Berkala & ADG (`riwayat_timbang`):** Mencatat bobot terkini beserta tanggal timbang dan memperbarui nilai ADG serta bobot terkini ternak.
+- **Ekspor Laporan CSV:** Mengunduh rekap populasi ternak dan riwayat penimbangan dalam format `.csv`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Struktur Proyek
+```text
+├── src/
+│   ├── lib/
+│   │   └── supabase.ts     # Inisialisasi client Supabase
+│   ├── types/
+│   │   └── ternak.ts       # Definisi tipe data ternak & riwayat timbang
+│   ├── App.tsx             # Komponen utama & logika dashboard
+│   └── main.tsx            # Entry point aplikasi React
+├── .env.example            # Contoh variabel lingkungan (tanpa nilai rahasia)
+├── package.json
+└── vite.config.ts
