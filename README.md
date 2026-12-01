@@ -1,31 +1,25 @@
-# Kandang AWD Farm — Dashboard Penggemukan Sapi
+# Kandang AWD Farm — Web Dashboard
 
-Aplikasi web dashboard untuk manajemen data penggemukan sapi di **Kandang AWD Farm**, mencakup pencatatan populasi ternak, input penimbangan berkala, perhitungan otomatis **Average Daily Gain (ADG)**, pemantauan status kesiapan panen ($\ge 450\text{ kg}$), serta ekspor data ke format CSV.
+Aplikasi web manajemen dan pemantauan pertumbuhan sapi potong untuk **Kandang AWD Farm**, mencakup pencatatan bobot awal, penimbangan berkala, perhitungan otomatis *Average Daily Gain* (ADG), pengelolaan status ternak, riwayat penimbangan, serta ekspor data CSV.
 
-## Live Demo
-- **Production URL:** https://awd-farm-dashboard.vercel.app
-- **Repository:** `def-dhana/awd-farm-dashboard`
+**Live Demo:** https://awd-farm-dashboard.vercel.app
 
-## Tech Stack
-- **Frontend:** React, TypeScript, Vite
-- **Backend & Database:** Supabase (PostgreSQL)
-- **Hosting / Deployment:** Vercel
+## Struktur Halaman & Antarmuka
+1. **Login**: Autentikasi pengelola menggunakan akun Supabase Auth (JWT/session). Username tanpa domain otomatis diarahkan ke `@awdfarm.com`.
+2. **Dashboard**: Menampilkan profil singkat **Kandang AWD Farm**, ringkasan metrik utama (populasi aktif, rata-rata bobot terkini, rata-rata ADG terakhir, dan jumlah ternak siap panen), grafik perbandingan bobot terkini, serta komposisi ras dan tombol akses cepat.
+3. **Input Data Sapi**:
+   - **Input Data Sapi Awal**: Mencatat ternak baru (nomor tag, ras sapi, bobot awal, tanggal masuk, dan status awal) beserta log bobot awal.
+   - **Input Bobot Akhir & ADG**: Mencatat penimbangan terbaru dan menghitung nilai ADG secara otomatis berdasarkan selisih bobot dan selisih hari.
+4. **Data Semua Sapi**: Menampilkan daftar populasi ternak, fitur pencarian/filter, perubahan status (`Penggemukan`, `Siap Panen`, `Terjual`), tampilan modal/panel riwayat penimbangan (termasuk penghapusan log dengan hitung ulang ADG), penghapusan data ternak, serta ekspor CSV rekap dan riwayat.
 
-## Fitur Utama
-- **Ringkasan Metrik Kandang:** Menampilkan populasi aktif, rata-rata bobot terkini, rata-rata ADG terakhir, dan jumlah ternak siap panen ($\ge 450\text{ kg}$).
-- **Manajemen Ternak (`ternak`):** Menambahkan data sapi baru (nomor tag, ras/jenis sapi, bobot awal, tanggal masuk) dan melihat daftar populasi ternak.
-- **Penimbangan Berkala & ADG (`riwayat_timbang`):** Mencatat bobot terkini beserta tanggal timbang dan memperbarui nilai ADG serta bobot terkini ternak.
-- **Ekspor Laporan CSV:** Mengunduh rekap populasi ternak dan riwayat penimbangan dalam format `.csv`.
+## Teknologi & Keamanan
+- **Frontend**: React, TypeScript, Vite
+- **Backend & Database**: Supabase (PostgreSQL, Auth, dan Row Level Security / RLS)
+- **Deployment**: GitHub & Vercel
+- **Relasi Data**: Tabel `ternak` berelasi dengan `riwayat_timbang` melalui `ternak_id`, dengan akses data yang diatur melalui autentikasi pengguna dan kebijakan RLS.
 
-## Struktur Proyek
-```text
-├── src/
-│   ├── lib/
-│   │   └── supabase.ts     # Inisialisasi client Supabase
-│   ├── types/
-│   │   └── ternak.ts       # Definisi tipe data ternak & riwayat timbang
-│   ├── App.tsx             # Komponen utama & logika dashboard
-│   └── main.tsx            # Entry point aplikasi React
-├── .env.example            # Contoh variabel lingkungan (tanpa nilai rahasia)
-├── package.json
-└── vite.config.ts
+## Menjalankan Proyek Secara Lokal
+1. Clone repositori:
+   ```bash
+   git clone [https://github.com/def-dhana/awd-farm-dashboard.git](https://github.com/def-dhana/awd-farm-dashboard.git)
+   cd awd-farm-dashboard
